@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Budget Recommendation{% endblock %}
+
+{% block content %}
+    <h1>📊 Budget Recommendation</h1>
+
+    <h2>💰 Current Expense Summary</h2>
+    <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+        <div style="padding: 15px; border: 1px solid #ccc;">
+            <strong>Total Income</strong><br>
+            ₹{{ "{:,.2f}".format(total_income) }}
+        </div>
+        <div style="padding: 15px; border: 1px solid #ccc;">
+            <strong>Total Expense</strong><br>
+            ₹{{ "{:,.2f}".format(total_expense) }}
+        </div>
+        <div style="padding: 15px; border: 1px solid #ccc;">
+            <strong>Savings</strong><br>
+            ₹{{ "{:,.2f}".format(savings) }}
+        </div>
+    </div>
+
+    <h2>🧠 Suggested Budget Allocation (50/30/20 Rule)</h2>
+    <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+        <div style="padding: 15px; border: 2px solid green;">
+            <strong>💼 Needs (50%)</strong><br>
+            ₹{{ "{:,.2f}".format(needs) }}
+        </div>
+        <div style="padding: 15px; border: 2px solid orange;">
+            <strong>🎉 Wants (30%)</strong><br>
+            ₹{{ "{:,.2f}".format(wants) }}
+        </div>
+        <div style="padding: 15px; border: 2px solid blue;">
+            <strong>🏦 Savings (20%)</strong><br>
+            ₹{{ "{:,.2f}".format(savings_target) }}
+        </div>
+    </div>
+    
+    {% if total_expense > total_income %}
+        <div class="flash-danger">⚠️ Your expenses exceed your income. Try cutting down on non-essential spending.</div>
+    {% elif savings < savings_target %}
+        <div class="flash-warning">💡 You're saving less than recommended. Consider reducing entertainment or shopping expenses.</div>
+    {% else %}
+        <div class="flash-success">✅ You're managing your finances well! Keep it up 💪</div>
+    {% endif %}
+
+
+    <h2>📈 Expense by Category</h2>
+    {% if category_expense %}
+    <ul>
+        {% for item in category_expense %}
+        <li>{{ item.Category }}: ₹{{ "{:,.2f}".format(item.Amount) }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No expense data available yet.</p>
+    {% endif %}
+
+    {% endblock %}

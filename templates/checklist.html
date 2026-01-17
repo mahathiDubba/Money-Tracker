@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Monthly Checklist{% endblock %}
+
+{% block content %}
+    <h1>📝 Monthly Checklist</h1>
+    
+    {% if checklist_data %}
+        <h2>Predicted Recurring Items</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Average Amount (₹)</th>
+                    <th>Next Due</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in checklist_data %}
+                <tr>
+                    <td>{{ item.Description }}</td>
+                    <td>{{ "{:,.2f}".format(item['Average Amount']) }}</td>
+                    <td>{{ item['Next Due'] }}</td>
+                    <td>{{ item.Category }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <hr>
+        
+        <h2>✅ Mark Items You Have Paid</h2>
+        <p>You would implement a form with checkboxes here to update the 'Completed' status in your database.</p>
+        
+    {% else %}
+        <div class="flash-info">No recurring expenses detected yet. Add more months of data to get AI-based checklist.</div>
+    {% endif %}
+
+{% endblock %}

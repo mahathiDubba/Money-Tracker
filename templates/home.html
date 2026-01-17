@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>💰 Smart Money Tracker</h1>
+    <h3>Welcome to your personal finance assistant 💸</h3>
+    <p>Manage your income, expenses, and savings effortlessly. Use the sidebar to navigate.</p>
+
+    <hr>
+    
+    <h3>Current Financial Snapshot</h3>
+    <div style="display: flex; gap: 20px;">
+        <div style="padding: 15px; border: 1px solid #ccc; background-color: #e6f7ff;">
+            <strong>Total Income</strong><br>
+            ₹{{ "{:,.2f}".format(total_income) }}
+        </div>
+        <div style="padding: 15px; border: 1px solid #ccc; background-color: #ffe6e6;">
+            <strong>Total Expense</strong><br>
+            ₹{{ "{:,.2f}".format(total_expense) }}
+        </div>
+        <div style="padding: 15px; border: 1px solid #ccc; background-color: #e6ffe6;">
+            <strong>Savings</strong><br>
+            ₹{{ "{:,.2f}".format(savings) }}
+        </div>
+    </div>
+{% endblock %}

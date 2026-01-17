@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Money Tracker{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; display: flex; }
+        .sidebar { width: 220px; height: 100vh; background-color: #262730; color: white; padding: 20px; flex-shrink: 0; }
+        .sidebar a { display: block; color: white; padding: 10px 5px; text-decoration: none; border-radius: 4px; }
+        .sidebar a:hover { background-color: #3b3c48; }
+        .content { flex-grow: 1; padding: 20px; }
+        /* Flash message styling (replaces st.success/st.warning) */
+        .flash-success { background-color: #d4edda; color: #155724; padding: 10px; border: 1px solid #c3e6cb; margin-bottom: 15px; }
+        .flash-danger { background-color: #f8d7da; color: #721c24; padding: 10px; border: 1px solid #f5c6cb; margin-bottom: 15px; }
+        .flash-warning { background-color: #fff3cd; color: #856404; padding: 10px; border: 1px solid #ffeeba; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Welcome, {{ username }} 👋</h2>
+        <p>Navigate to:</p>
+        <a href="{{ url_for('home') }}">🏠 Home</a>
+        <a href="{{ url_for('add_entry') }}">➕ Add Expense</a>
+        <a href="{{ url_for('budget_recommendation') }}">📊 Budget Recommendation</a>
+        <a href="{{ url_for('checklist') }}">📝 Checklist</a>
+        <a href="{{ url_for('home') }}">📈 Dashboard</a>
+        </div>
+
+    <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
